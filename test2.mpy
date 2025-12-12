@@ -1,0 +1,18 @@
+from machine import Pin
+from utime import sleep_ms
+import sys
+
+st=Pin(15,Pin.IN,Pin.PULL_UP)
+x_value=0                                              
+
+def x_incre(pin):
+    global x_value
+    x_value += 1
+    return x_value 
+
+st.irq(trigger=Pin.IRQ_LOW_LEVEL,handler=x_incre)
+print(dir(st))
+sys.exit()
+while True:
+    print("x = ", x_value)
+    sleep_ms(100)

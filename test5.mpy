@@ -1,0 +1,14 @@
+from machine import Pin, Timer
+
+count = 0
+debounce = Timer(3)                           # use any free hardware timer 0-3
+
+def real_press(_):
+    global count
+    count += 1
+    print("Perfect press →", count)
+
+def handler(pin):
+    debounce.init(mode=Timer.ONE_SHOT, period=50, callback=lambda t: real_press(None))
+
+Pin(15, Pin.IN, Pin.PULL_UP).irq(trigger=Pin.IRQ_FALLING, handler=handler)

@@ -1,0 +1,25 @@
+from machine import Pin
+from utime import sleep_ms
+import sys
+
+# print(dir(sys))
+
+'''
+['__class__', '__name__', '__dict__', 'argv', 'byteorder',
+'exit', 'implementation', 'maxsize', 'modules', 'path',
+'platform', 'print_exception', 'ps1', 'ps2', 'stderr', 'stdin', 
+'stdout', 'version', 'version_info']
+'''
+st=Pin(15,Pin.IN,Pin.PULL_UP)
+x_value=0                                              
+
+def x_incre(pin):
+    print("over")
+    sys.exit(0)
+
+st.irq(trigger=Pin.IRQ_FALLING,handler=x_incre)
+
+while True:
+    print("hi")
+    sleep_ms(100)
+   

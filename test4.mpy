@@ -1,0 +1,32 @@
+from machine import Pin,ADC
+from utime import sleep_ms
+import sys
+
+st=ADC(Pin(15,Pin.IN,Pin.PULL_UP))
+st_state=False 
+st2_state=False
+x_value=0                                              
+
+def x_incre():
+    global x_value,st_state,st2_state
+    if st_state != st2_state:
+        x_value += 1
+        st2_state=st_state
+    print("x = ",x_value )
+
+def irq_low():
+    global st_state,st2_state
+    st_v=st.read()
+    if st_v == 0:
+        if st_state == False:
+            st_state=True
+            x_incre()
+            
+               
+    if st_v >= 1:
+        st_state=False 
+        st2_state=False 
+
+while True:
+    irq_low()
+    sleep_ms(100)
